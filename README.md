@@ -1,115 +1,72 @@
-# macOS 27 external touchscreens — the `displayUUID` wall
+# A touchscreen laptop as a second display for macOS 27
 
-**TL;DR** — macOS 27 Golden Gate contains real **native external-touch support** behind the private `SupportExternalTouchscreen` feature flag. With the flag on, macOS recognizes a generic USB HID digitizer and `NSScreen.touchCapabilities` flips to `MultiTouch`. But WindowServer refuses to associate that digitizer with any display, because the HID service has no `displayUUID` property. That property is supplied by the HID **service provider/driver at creation time**. User-space attempts to set it — including from inside WindowServer under a SIP-disabled debugger — do not persist.
+[中文实践与安装](XPS/README.md) · [Setup](XPS/SETUP.md) · [Porting guide](XPS/PORTING.md) · [Measurements](XPS/Evidence/) · [Original research](UPSTREAM.md)
 
-No exploit or zero-day is involved. This is private-API / driver-model research on a personal machine.
+**我们手里已有一台带触摸屏的 Linux 笔电。** 先把 Mac 的扩展桌面串流到笔电，再把手指在这块内置屏上的动作传回 Mac。Mac 上的 AppKit 测试窗口实际收到了直接触摸，可以轻点、拖动和双指缩放。这个方案需要笔电继续运行 Linux，实测范围限于下方的硬件和显示模式。
 
----
+**Start with a laptop that already has a touchscreen.** A Dell XPS runs Linux and displays a Mac mini's extended desktop in fullscreen Moonlight. The laptop still owns its built-in digitizer. This bridge sends those contacts back to the Mac, where AppKit can receive them as [direct touches](https://developer.apple.com/documentation/appkit/nstouch/touchtype/direct) on the streamed display.
 
-## Why this matters
+A standalone USB monitor presents a digitizer directly to the Mac. Here, video and touch travel in opposite directions over a Thunderbolt network link. This gives us control over how the Mac-side touch device is created and associated with the display.
 
-- Apple announced the first **touchscreen MacBook Pro** in October 2026 (shipping November 2026), running macOS 27. Native touch on the Mac is now real.
-- The OS also contains support for **external** HID touchscreens. It is undocumented and gated by a private feature flag plus a private HID service property.
-- Open-source Android-tablet-as-second-screen projects (AnyDisplay, OpenDisplay, SideScreen, MacTouch, HIDTouch) currently work at the **CGEvent injection** level. They do not get real `NSTouch`/direct-touch delivery, because they cannot provide the `displayUUID` association.
-- If external native touch is meant to be available to third-party displays, there needs to be a documented API or a requestable DriverKit HID entitlement. This repo is a public data point and a place to coordinate.
-
-## What was observed
-
-### 1. The hidden feature flag works
-
-The `backboardd` feature flag `SupportExternalTouchscreen` is off by default. Enabling it (via the private FeatureFlags settings plist and a reboot) makes macOS accept a generic USB HID touchscreen.
-
-A custom USB HID gadget presenting:
-
-- Usage Page `0x0D` (Digitizer)
-- Usage `0x04` (Touch Screen)
-- TipSwitch / ContactID / X / Y / ContactCount
-
-is enumerated as `AppleUserUSBHostHIDDevice` + `AppleUserHIDEventDriver`, with `PrimaryUsagePage=0xD, PrimaryUsage=0x4`. The kernel logs:
-
-```
-IOUserHIDEventDriver.cpp: parseElements: keyboard: 0 pointer: 0 0 scroll: 0 led: 0 digitizer: 1 ...
+```mermaid
+flowchart TB
+    subgraph Mac["Mac mini · macOS 27"]
+      Screen["Virtual display · 1440 × 900 pt at 2×"]
+      HID["Virtual USB touchscreen"]
+      View["AppKit view on the virtual display"]
+      HID -->|"displayUUID binding"| View
+    end
+    subgraph Dell["Dell XPS 13 · Linux"]
+      Client["Moonlight · 2880 × 1800"]
+      Panel["Built-in ELAN touchscreen"]
+    end
+    Screen -->|"Sunshine video"| Client
+    Panel -->|"evdev snapshots over SSH"| HID
 ```
 
-And `NSScreen.touchCapabilities` for the built-in screen changes from `0x0` (`NSScreenTouchCapabilitiesNone`) to `0x1` (`NSScreenTouchCapabilitiesMultiTouch`), i.e. macOS believes a touch digitizer exists.
+## What other projects can reuse
 
-### 2. WindowServer rejects the digitizer
+[Draco Glasser's investigation](https://github.com/glasses666/macos27-external-touch) identified the missing `displayUUID` association on a physical USB digitizer. This fork tests a different device path. It leaves the physical hardware with Linux and creates a dedicated virtual USB device on the Mac.
 
-WindowServer's SkyLight / BackBoard path receives the digitizer, then logs:
+| Question | Implementation |
+| --- | --- |
+| Which screen owns this finger? | [Binding](XPS/Mac/Bind.hpp) supplies the target UUID early in USB enumeration. [The bridge](XPS/bridge.py) checks the matching BackBoard sender and display before forwarding input. A capability flag alone proved ambiguous. |
+| How does a finger end? | [HID reports](XPS/Mac/Reports.hpp) clear tip and range together, release old contacts before slot reuse and finish with an empty report. |
+| Which coordinate space applies? | [Linux normalization](XPS/Linux/touch.py) and [the Swift decoder](XPS/SDK/README.md) separate panel units, USB units and AppKit points. The 2× correction belongs to this particular setup. |
+| Who should get input when the user switches apps? | [The session controller](XPS/session.py) pauses forwarding when the client loses focus, waits for the same stream and requires all fingers to lift before resuming. |
 
+## What we tested
+
+The reference setup used macOS 27.0 (26A425) on Apple silicon, Ubuntu 24.04.4 with GNOME 46 on a Dell XPS 13 9340, an ELAN900C panel (04F3:4216) and a non-mirrored secondary display named `XPS-HEVC-60`.
+
+| Test | Result | Scope |
+| --- | --- | --- |
+| [Physical panel](XPS/Evidence/results.json) | 32 downs, 32 ups, 988 of 988 reports completed in 90 s | One finger at a time |
+| [AppKit gesture test](XPS/Evidence/appkit.txt) | Direct touch, tap, pan and pinch | Controlled contacts in a dedicated window |
+| [Timing](XPS/Evidence/timing.json) | First contact 2.42 ms median, 3.01 ms p95 | Synthetic Linux processing to Mac receipt. Excludes scanning, rendering and video |
+| [Coordinate grid](XPS/Evidence/grid.csv) | 100 of 100 target positions matched | Two builds, 50 synthetic points per build |
+| [Public source checks](XPS/Evidence/public-build.md) | 68 Mac tests passed, GNOME service tested on a private bus, 10-contact SSH replay | No live input during packaging |
+
+> [!WARNING]
+> **Experimental, with a known stuck-input case.** On this macOS build, a stationary press around 180 ms left Chromium 159 web content waiting for a mouse-up. Further clicks may fail, and a delayed click can occur on blur. Avoid sensitive controls. [Paired Chromium 162 tests](XPS/Evidence/chromium-touch.json) completed 11 of 11 touch sequences with native touch enabled. This does not establish a fix in older desktop apps.
+
+## Try the offline checks first
+
+From the repository root on an Apple silicon Mac with the macOS 27 SDK, run the following. These commands build locally and run isolated tests. They leave the desktop, network, live touch device and any installed launcher alone.
+
+```sh
+cd XPS
+./Mac/build.sh
+./Mac/pad.sh
+/usr/bin/python3 -B -m unittest discover -v -s Tests
 ```
-handle_digitizer_added: digitizer service has no usable displayUUID property; treating as no digitizer added
-digitizer attached (sender ...) service:<BKIOHIDService: ...; primaryUsagePage: 0xD; primaryUsage: 0x4; name: AOSP on ARM64; transport: USB; serviceStatus: matched>
-```
 
-So the device is accepted as a HID digitizer, but not associated with a display. Without the association there is no native touch delivery.
+The [setup guide](XPS/SETUP.md) covers the existing video stream, Linux focus helper, per-machine configuration, a bounded trial and how to stop. The project implements the touch return path. Bring your own virtual display and Sunshine/Moonlight stream. Other panels, mirroring and other scale factors need separate validation.
 
-### 3. The property is driver-owned, not user-settable
+The live helper needs administrative privileges and relies on system behavior that may change between macOS builds. The reference Mac already had SIP disabled. We have no result with SIP enabled. No security settings are changed by the build or tests.
 
-Attempts from user space:
+## Credits and license
 
-- `IOHIDDeviceSetProperty(device, "displayUUID", CFUUIDRef)` succeeds on the device object and can be read back from that object; the event service does **not** inherit it.
-- `IOHIDServiceClientSetProperty(service, "displayUUID", CFUUIDRef)` returns `true`, but a subsequent `IOHIDServiceClientCopyProperty` returns `NULL`. The write is accepted syntactically but not stored/visible.
-- The same no-op behavior was observed when the call was made **from inside WindowServer** during a SIP-off debugger session. We are not publishing debugger steps; the result is that even WindowServer's own user-space API view cannot change this property.
-- Apple's built-in `HSTouchHIDService.plugin` (the only HID plugin containing `displayUUID` strings) matches `AppleMultitouchDevice` with property `HSTouchHIDService=true` — i.e. Apple's own built-in multitouch hardware. It resolves the display via internal display-service / built-in USB port mapping; a generic external USB HID device does not enter that path.
-
-### 4. What this means
-
-`displayUUID` is created/provided by the **HID service provider (driver)** when the service is created. WindowServer reads it during `handle_digitizer_added` and does not retry. To make external native touch work, someone must supply a HID service that has this association from the beginning.
-
-## What would solve it
-
-1. **Apple public API / entitlement**: document a supported way for an external touch display to be associated (or add external touchscreen support to the HIDDriverKit / CoreHID documentation). A requestable entitlement specifically for external touchscreen association would be ideal.
-2. **DriverKit HID service/dext**: a HIDDriverKit driver that matches the USB digitizer and provides `displayUUID` at service creation. Applicable entitlements appear to be in the HID DriverKit group:
-   - `com.apple.developer.driverkit`
-   - `com.apple.developer.driverkit.transport.hid`
-   - `com.apple.developer.driverkit.family.hid.eventservice`
-3. **Vendor-signed driver** (Touch-Base/UPDD, Alogic, display vendors): if any vendor already provides native external touch on macOS 27, their model would be very useful.
-4. **Virtual HID device** (`com.apple.developer.hid.virtual.device`): the Topti project has a pending request for a virtual stylus/digitizer. That path may also be relevant for a software-only tablet bridge.
-
-If you have one of these entitlements or have seen a third-party HID service provide `displayUUID`, please open an issue or comment — that is the missing link.
-
-## Reproduce / evidence
-
-See [EVIDENCE.md](EVIDENCE.md) for selected logs, HID descriptor summary, and the exact observations. The feature-flag path is private/unsupported; enabling it is at your own risk.
-
-This repository intentionally does **not** include:
-
-- debugger/SIP-bypass instructions,
-- code that patches WindowServer,
-- exploit chains of any kind.
-
-If you are an Apple engineer, a DriverKit developer, or a vendor engineer and want the detailed debugger-side evidence, open a discussion and we can share privately.
-
-## Discussion
-
-Use **Discussions** in this repository for:
-
-- reports of third-party HID services that do/don't get native touch on macOS 27,
-- DriverKit `IOUserHIDEventService` property behavior,
-- vendor/driver contact,
-- feature requests to Apple.
-
-Please keep it constructive: no "just disable SIP" instructions, no patching other people's systems.
-
-## 中文摘要
-
-macOS 27 里其实有**外接原生触控**的隐藏支持：打开 `SupportExternalTouchscreen` 后，系统会把通用 USB HID digitizer 认出来，`NSScreen.touchCapabilities` 也会从 0 变成 1。但 WindowServer 在 `handle_digitizer_added` 里要求 HID service 自带 `displayUUID` 属性，否则不把 digitizer 绑到任何显示器；这个属性由 HID service 的**驱动/提供者**在创建时给出，用户态（甚至 WindowServer 内部）都写不进去。因此：
-
-- 开源安卓平板副屏项目（AnyDisplay / OpenDisplay / SideScreen / MacTouch / HIDTouch）目前只能做 CGEvent 注入；
-- 真正原生触控需要 Apple 公开 API/entitlement，或带 HIDDriverKit 权限的签名驱动；
-- 如果你有相关 entitlement、做过 DriverKit HID、或见过第三方触屏驱动在 macOS 27 上工作，欢迎开 issue/discussion。
-
-## Credits / related projects
-
-- [AnyDisplay](https://github.com/efekurucay/anydisplay) — Android tablet as Mac second screen with touch/pen, MIT.
-- [Topti](https://github.com/Yukaii/topti) — virtual stylus/digitizer via CoreHID, HID Virtual Device entitlement pending.
-- [HIDTouch](https://github.com/koshi545/HIDTouch) — userspace USB HID touch driver; documents the virtual-digitizer entitlement block.
-- [MacTouch](https://github.com/kashmeister/mactouch) — external touchscreen driver with CGEvent gestures.
-- [OpenDisplay](https://github.com/peetzweg/opendisplay) — Mac/iPhone/iPad second display.
-- [SideScreen](https://github.com/tranvuongquocdat/SideScreen) — Android tablet as Mac second screen.
-- Hardware context: [Huawei MatePad 11 DBY-W09 boot research](https://github.com/glasses666/dby-w09-boot-research).
-
-## License
-
-MIT for the text and any future code in this repository. Logs/quotes belong to their respective owners.
+- Original investigation and MIT license © 2026 Draco Glasser. The [original README](UPSTREAM.md), [evidence](EVIDENCE.md) and [outreach notes](OUTREACH.md) are preserved here.
+- XPS touch bridge, tests and documentation developed with **[GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/)** through Codex. The project owner supplied the hardware, tested the touchscreen and reported the application failures.
+- [Related projects and technical references](XPS/README.md#参考) · [MIT license](LICENSE)

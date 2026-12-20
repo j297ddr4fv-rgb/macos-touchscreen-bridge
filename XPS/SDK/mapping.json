@@ -1,0 +1,15 @@
+{
+  "format": "XPS Direct Touch/1",
+  "device": {"vendorID": 4617, "productID": 59169, "product": "XPS Direct Touch"},
+  "display": {"name": "XPS-HEVC-60", "widthPoints": 1440, "heightPoints": 900, "backingScale": 2},
+  "inputReport": {
+    "id": 1, "bytes": 102, "slots": 10, "firstSlot": 1,
+    "slotBytes": 10, "contactCountOffset": 101,
+    "fields": {"flags": 0, "id": 1, "x": 2, "y": 4, "width": 6, "height": 8},
+    "tipSwitchMask": 1, "axisEncoding": "uint16-le", "logicalMax": 32767,
+    "xyMultiplier": 2, "origin": "top-left",
+    "normalizedX": "x * 2 / 32767",
+    "normalizedY": "y * 2 / 32767"
+  },
+  "appKit": {"coordinateSpace": "view points", "xyMultiplier": 1, "api": "NSTouch.location(in:)"}
+}

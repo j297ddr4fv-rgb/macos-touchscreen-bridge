@@ -1,0 +1,38 @@
+{
+  "x": {
+    "previous": {
+      "positions": 3409,
+      "mean_abs_pt": 0.027944,
+      "peak_abs_pt": 0.956053,
+      "rounded_outside": 2,
+      "integer_target_errors": 0,
+      "monotone": true
+    },
+    "current": {
+      "positions": 3409,
+      "mean_abs_pt": 0.021959,
+      "peak_abs_pt": 0.043934,
+      "rounded_outside": 0,
+      "integer_target_errors": 0,
+      "monotone": true
+    }
+  },
+  "y": {
+    "previous": {
+      "positions": 2017,
+      "mean_abs_pt": 0.017982,
+      "peak_abs_pt": 0.972533,
+      "rounded_outside": 2,
+      "integer_target_errors": 0,
+      "monotone": true
+    },
+    "current": {
+      "positions": 2017,
+      "mean_abs_pt": 0.013727,
+      "peak_abs_pt": 0.027467,
+      "rounded_outside": 0,
+      "integer_target_errors": 0,
+      "monotone": true
+    }
+  }
+}

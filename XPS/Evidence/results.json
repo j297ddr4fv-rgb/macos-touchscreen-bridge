@@ -1,0 +1,104 @@
+{
+  "host": "macOS 27.0 (26A425), Apple silicon",
+  "client": "Ubuntu 24.04.4 LTS, Dell XPS 13 9340",
+  "panel": "ELAN900C 04F3:4216",
+  "mm": [
+    288,
+    180
+  ],
+  "limits": [
+    [
+      0,
+      3408
+    ],
+    [
+      0,
+      2016
+    ]
+  ],
+  "slots": 10,
+  "ssh_ms": {
+    "samples": 100,
+    "median_ms": 0.829,
+    "p95_ms": 1.042,
+    "max_ms": 1.212
+  },
+  "synthetic_120hz": {
+    "mode": "simulate",
+    "frames": 7200,
+    "peak_contacts": 10,
+    "downs": 13,
+    "seconds": 60.226,
+    "hid_reports": 7203,
+    "output": "memory only"
+  },
+  "previous_hover_build": {
+    "pressed": 31,
+    "released": 0,
+    "hover": 62,
+    "replaced": 33,
+    "soft_cancels": 29,
+    "detached": true,
+    "total_down": 31,
+    "total_up": 31,
+    "total_rangeIn": 62,
+    "total_rangeOut": 62,
+    "bridge_peak": 3,
+    "bridge_total_down": 31,
+    "bridge_submitted": 743,
+    "bridge_completed": 743
+  },
+  "installed_build_trial": {
+    "pressed": 32,
+    "released": 32,
+    "hover": 0,
+    "replaced": 0,
+    "soft_cancels": 0,
+    "detached": true,
+    "total_down": 32,
+    "total_up": 32,
+    "total_rangeIn": 32,
+    "total_rangeOut": 32,
+    "bridge_peak": 1,
+    "bridge_total_down": 32,
+    "bridge_submitted": 988,
+    "bridge_completed": 988,
+    "mode": "live",
+    "frames": 2056,
+    "peak_contacts": 1,
+    "downs": 32,
+    "seconds": 90.318
+  },
+  "pre_optimization_local_checkpoint_15min": {
+    "elapsed_s": 900.03,
+    "frames": 45624,
+    "reports": 33528,
+    "down": 1905,
+    "up": 1905,
+    "active": 0,
+    "max_fingers": 10,
+    "wake_slips": 0,
+    "max_rss_bytes": 14565376
+  },
+  "optimized_local_replay": {
+    "elapsed_s": 60.03,
+    "frames": 3159,
+    "reports": 2376,
+    "down": 135,
+    "up": 135,
+    "active": 0,
+    "max_fingers": 10,
+    "wake_slips": 0,
+    "max_rss_bytes": 14663680
+  },
+  "optimized_thunderbolt_replay": {
+    "mode": "simulate",
+    "frames": 1800,
+    "peak_contacts": 10,
+    "downs": 13,
+    "seconds": 15.223,
+    "reason": "completed",
+    "hid_reports": 1803,
+    "output": "memory only"
+  }
+}

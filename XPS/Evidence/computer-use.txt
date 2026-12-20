@@ -1,0 +1,19 @@
+2026-12-20, macOS 27.0 26A425, XPS-HEVC-60
+Computer Use was directed to an isolated, non-activating test app with one local button.
+No programmatic touches were sent to ChatGPT.
+The same Sunshine and Moonlight sessions remained active throughout.
+
+Relative to the test button callback (seconds, one observed run)
+0.000  test button action received
+0.162  touch session stopping
+0.588  guard active
+       XPS reader gone, Mac matching touch services = 0
+5.000  test window scheduled to close
+6.306  checks for focus and touch release
+6.629  XPS binding begins
+8.322  native touch active, same display UUID, new HID sender ID
+
+The guard reads public Quartz tap metadata. It does not capture input,
+change tap behavior or modify the ChatGPT application. Detection depends on
+the observed helper paths and active filter pattern. It cannot prove a
+specific direct touch was intercepted, or prevent every app-side fault.

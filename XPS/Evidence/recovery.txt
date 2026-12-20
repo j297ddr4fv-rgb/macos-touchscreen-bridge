@@ -1,0 +1,16 @@
+2026-12-20 · XPS / macOS 27.0
+An existing connection paused twice. During the following attach, Moonlight lost
+focus before the Linux worker could send its initial snapshot. Previously, this
+returned 1 (fatal). Recoverable focus loss now returns 42, even before frame
+zero. A held finger preventing acquisition returns 43. Incomplete frames and
+unexpected SSH errors remain fatal. The controller pins the streaming PID.
+
+Isolated verification used the installed session code, real Thunderbolt SSH and
+two intentional client mismatches before the first frame. After stable focus
+was confirmed, the final feed was generated in memory on Linux and consumed
+by the local Mac HID packer. The test did not inject touches into the desktop.
+
+{"mode": "live", "frames": 0, "peak_contacts": 0, "downs": 0, "seconds": 0.285, "reason": "focus"}
+{"mode": "live", "frames": 0, "peak_contacts": 0, "downs": 0, "seconds": 0.29, "reason": "focus"}
+{"mode": "live", "frames": 120, "peak_contacts": 10, "downs": 13, "seconds": 1.24, "reason": "completed"}
+Verified ['missing before handshake', 'missing before handshake', 'synthetic after recovery'] without opening a second USB touchscreen

@@ -1,0 +1,179 @@
+{
+  "method": "ABBA, 5 x 5. Synthetic single touch via SSH, 25 points per round. No physical digitizer or video return latency.",
+  "configurations": {
+    "original": "serial guard, USB interrupt rate 1000 Hz",
+    "fast": "parallel guard, immediate USB notifications",
+    "deployed": "parallel guard, USB interrupt rate 1000 Hz, edge-clamped coordinates"
+  },
+  "clock_sync_estimate_ms": "0.1554 to 0.2714 across runs",
+  "original": {
+    "mac_ms": {
+      "n": 50,
+      "median": 2.0184,
+      "p95": 5.1173,
+      "maximum": 6.0008
+    },
+    "approx_total_ms": {
+      "n": 50,
+      "median": 7.7064,
+      "p95": 10.5809,
+      "maximum": 14.7278
+    },
+    "focus_ms": {
+      "n": 50,
+      "median": 5.1986,
+      "p95": 6.3587,
+      "maximum": 8.3719
+    },
+    "max_position_error_pt": 0.0,
+    "points": 25,
+    "appkit_received": 50
+  },
+  "fast": {
+    "mac_ms": {
+      "n": 50,
+      "median": 2.1144,
+      "p95": 5.404,
+      "maximum": 5.8884
+    },
+    "approx_total_ms": {
+      "n": 50,
+      "median": 4.7791,
+      "p95": 8.3525,
+      "maximum": 10.0757
+    },
+    "focus_ms": {
+      "n": 50,
+      "median": 2.2822,
+      "p95": 3.6021,
+      "maximum": 4.7953
+    },
+    "max_position_error_pt": 0.0,
+    "points": 25,
+    "appkit_received": 50
+  },
+  "network_test_baseline": {
+    "unit": "ms",
+    "clock_error_estimate_ms": 0.2351,
+    "echo_network": {
+      "n": 595,
+      "mean": 0.8302,
+      "median": 0.808,
+      "p95": 1.0767,
+      "p99": 1.2531,
+      "maximum": 2.0843
+    },
+    "decode": {
+      "n": 595,
+      "mean": 0.0378,
+      "median": 0.0332,
+      "p95": 0.0688,
+      "p99": 0.0803,
+      "maximum": 0.1364
+    },
+    "encode": {
+      "n": 595,
+      "mean": 0.0149,
+      "median": 0.0131,
+      "p95": 0.0273,
+      "p99": 0.0319,
+      "maximum": 0.0427
+    },
+    "check_focus": {
+      "n": 148,
+      "mean": 5.3236,
+      "median": 4.9639,
+      "p95": 6.6124,
+      "p99": 11.632,
+      "maximum": 14.1813
+    },
+    "first_frame_estimate": {
+      "n": 148,
+      "mean": 5.7222,
+      "median": 5.39,
+      "p95": 7.0053,
+      "p99": 12.0447,
+      "maximum": 14.6967
+    },
+    "movement_estimate": {
+      "n": 447,
+      "mean": 0.3654,
+      "median": 0.3606,
+      "p95": 0.4746,
+      "p99": 0.5454,
+      "maximum": 0.6885
+    }
+  },
+  "network_test_deployed_source": {
+    "unit": "ms",
+    "clock_error_estimate_ms": 0.2297,
+    "echo_network": {
+      "n": 595,
+      "mean": 0.7235,
+      "median": 0.7198,
+      "p95": 0.8916,
+      "p99": 0.9978,
+      "maximum": 1.4946
+    },
+    "decode": {
+      "n": 595,
+      "mean": 0.0343,
+      "median": 0.032,
+      "p95": 0.0475,
+      "p99": 0.061,
+      "maximum": 0.091
+    },
+    "encode": {
+      "n": 595,
+      "mean": 0.013,
+      "median": 0.012,
+      "p95": 0.0198,
+      "p99": 0.0261,
+      "maximum": 0.0379
+    },
+    "check_focus": {
+      "n": 148,
+      "mean": 2.2803,
+      "median": 2.0307,
+      "p95": 2.5845,
+      "p99": 2.8654,
+      "maximum": 34.6422
+    },
+    "first_frame_estimate": {
+      "n": 148,
+      "mean": 2.6184,
+      "median": 2.3722,
+      "p95": 2.9472,
+      "p99": 3.1971,
+      "maximum": 35.0897
+    },
+    "movement_estimate": {
+      "n": 447,
+      "mean": 0.3133,
+      "median": 0.3125,
+      "p95": 0.3998,
+      "p99": 0.443,
+      "maximum": 0.4835
+    }
+  },
+  "network_recheck": {
+    "first": {
+      "n": 300,
+      "mean": 2.4515,
+      "median": 2.4209,
+      "p95": 3.0066,
+      "p99": 3.4073,
+      "maximum": 7.4102
+    },
+    "motion": {
+      "n": 900,
+      "mean": 0.3508,
+      "median": 0.3509,
+      "p95": 0.4369,
+      "p99": 0.5001,
+      "maximum": 1.1366
+    },
+    "clock_error_estimate_ms": 0.2544655,
+    "notes": "Synthetic ELAN frames on the Thunderbolt SSH link. Includes foreground checks on the first frame, no physical input, AppKit or display timing."
+  }
+}

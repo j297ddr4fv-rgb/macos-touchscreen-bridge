@@ -1,0 +1,8 @@
+{
+  "uuid": "xps-touch-focus@j297ddr4fv-rgb.github.io",
+  "name": "XPS Touch Focus",
+  "description": "Report the foreground fullscreen Moonlight window to the local XPS touch reader.",
+  "shell-version": ["46"],
+  "url": "https://github.com/j297ddr4fv-rgb/macos27-external-touch",
+  "version": 1
+}

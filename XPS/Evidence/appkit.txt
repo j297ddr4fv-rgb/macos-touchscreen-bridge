@@ -1,0 +1,37 @@
+WindowServer / BackBoard: the sender and the XPS display UUID were matched before input.
+The three gesture delegates can see one physical touch. Count contacts from BackBoard, not the number of delegate calls.
+The local monitor also saw mouse events at other positions. Only matched direct touches and gestures in the test area are shown.
+
+HID reports submitted=37 completed=37
+APPKIT direct=1 phase=1 point=720.0,450.0 device=1 method=NSClickGestureRecognizer
+APPKIT direct=1 phase=1 point=720.0,450.0 device=1 method=NSPanGestureRecognizer
+APPKIT direct=1 phase=1 point=720.0,450.0 device=1 method=NSMagnificationGestureRecognizer
+GESTURE NSClickGestureRecognizer state=3 location=720.0,450.0
+APPKIT direct=1 phase=1 point=655.0,450.0 device=1 method=NSClickGestureRecognizer
+APPKIT direct=1 phase=1 point=655.0,450.0 device=1 method=NSPanGestureRecognizer
+APPKIT direct=1 phase=1 point=655.0,450.0 device=1 method=NSMagnificationGestureRecognizer
+GESTURE NSPanGestureRecognizer state=3 location=785.0,450.0
+APPKIT direct=1 phase=1 point=685.0,450.0 device=1 method=NSClickGestureRecognizer
+APPKIT direct=1 phase=1 point=685.0,450.0 device=1 method=NSPanGestureRecognizer
+APPKIT direct=1 phase=1 point=685.0,450.0 device=1 method=NSMagnificationGestureRecognizer
+APPKIT direct=1 phase=1 point=755.0,450.0 device=1 method=NSClickGestureRecognizer
+APPKIT direct=1 phase=1 point=755.0,450.0 device=1 method=NSPanGestureRecognizer
+APPKIT direct=1 phase=1 point=755.0,450.0 device=1 method=NSMagnificationGestureRecognizer
+GESTURE NSMagnificationGestureRecognizer state=3 location=720.0,450.0 magnitude=1.436
+RESULT gestures=True center=True direct=True
+
+WindowServer — final contact transitions and counts
+contact 1 presence: touching
+contact 1 presence: none
+contact 2 presence: touching
+contact 2 presence: none
+contact 3 presence: touching
+contact 4 presence: touching
+contact 3 presence: none
+contact 4 presence: none
+down: 4,
+up: 4,
+rangeIn: 4,
+rangeOut: 4,
+pathsSeen: 1 2 3 4,
+averageProcessingTime (µs): 700.31

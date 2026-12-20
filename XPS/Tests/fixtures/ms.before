@@ -1,0 +1,96 @@
+#!/usr/bin/python3
+import fcntl
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+home = Path.home()
+support = home / 'Library/Application Support/MacExtendedDisplay'
+control = str(support / 'display-control')
+armed = support / 'watch-session'
+log = home / '.config/sunshine/sunshine.log'
+sender = '^/Applications/Sunshine-HEVC444.app/Contents/MacOS/Sunshine'
+grace = 30
+
+
+def store(value):
+    temp = armed.with_suffix('.tmp')
+    temp.write_text(value)
+    temp.replace(armed)
+
+
+def disconnect_event():
+    if subprocess.run(['/usr/bin/pgrep', '-f', sender],
+                      stdout=subprocess.DEVNULL).returncode == 1:
+        return "sender-stopped"
+    # This dedicated sender rotates sunshine.log on startup. Find the newest
+    # session event, even if later encoder output filled several blocks.
+    try:
+        with log.open('rb') as stream:
+            end = stream.seek(0, os.SEEK_END)
+            remainder = b''
+            while end:
+                start = max(0, end - 16384)
+                stream.seek(start)
+                lines = (stream.read(end - start) + remainder).split(b'\n')
+                remainder = lines.pop(0) if start else b''
+                for line in reversed(lines):
+                    if line.endswith(b'Info: CLIENT CONNECTED'):
+                        return None
+                    if line.endswith(b'Info: CLIENT DISCONNECTED'):
+                        return line.decode("ascii", errors="replace")
+                end = start
+    except FileNotFoundError:
+        return None
+    return 'awaiting-first-client'
+
+
+def guard():
+    if not armed.exists():
+        return 0
+    now = time.clock_gettime(time.CLOCK_MONOTONIC)
+    previous = armed.read_text()
+    event = disconnect_event()
+    if event is None:
+        if previous:
+            store('')
+        return 0
+    # A reconnect and a second disconnect can both occur between two checks.
+    since, _, previous_event = previous.partition('\n')
+    if event != previous_event or not since or now < float(since):
+        store(f'{now}\n{event}')
+        print('投屏会话已断开，等待 30 秒重连。', flush=True)
+    elif now - float(since) >= grace and disconnect_event() == event:
+        result = subprocess.call([control, 'local-off'])
+        if result == 0:
+            armed.unlink()
+        return result
+    return 0
+
+
+def main():
+    if len(sys.argv) != 2 or sys.argv[1] not in ('on', 'off', 'status', '--watch'):
+        sys.exit('用法：ms on | off | status')
+    op = sys.argv[1]
+    if op == 'status':
+        return subprocess.call([control, op])
+    with (support / 'control.lock').open('a') as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | (fcntl.LOCK_NB if op == '--watch' else 0))
+        except BlockingIOError:
+            return 0
+        if op == '--watch':
+            return guard()
+        result = subprocess.call([control, op])
+        if result == 0:
+            if op == 'on':
+                store('')
+            elif armed.exists():
+                armed.unlink()
+        return result
+
+
+if __name__ == '__main__':
+    sys.exit(main())

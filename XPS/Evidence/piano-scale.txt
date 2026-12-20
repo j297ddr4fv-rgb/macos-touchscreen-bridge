@@ -1,0 +1,2 @@
+piano-key-targets 25 without-HID-compensation 1 with-shared-decoder 25
+single-contact-samples 124 same-key-as-corrected-piano 124

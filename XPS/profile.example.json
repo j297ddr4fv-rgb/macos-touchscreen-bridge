@@ -1,0 +1,8 @@
+{
+  "ssh_host": "xps-touch",
+  "linux_address": "192.0.2.1",
+  "stream_address": "192.0.2.2",
+  "interface": "bridge0",
+  "desktop_user": "demo",
+  "moonlight_executable": "/usr/bin/moonlight"
+}

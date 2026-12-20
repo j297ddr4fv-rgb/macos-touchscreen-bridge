@@ -1,0 +1,10 @@
+{
+  "mode": "simulate",
+  "frames": 1200,
+  "peak_contacts": 10,
+  "downs": 13,
+  "seconds": 10.236,
+  "reason": "completed",
+  "hid_reports": 1203,
+  "output": "memory only"
+}

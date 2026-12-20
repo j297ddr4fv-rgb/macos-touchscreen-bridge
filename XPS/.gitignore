@@ -1,0 +1,10 @@
+/build/
+/run/
+__pycache__/
+/.ruff_cache/
+.DS_Store
+/profile.json
+/profile.local.json
+/.env
+*.log
+*.zip
