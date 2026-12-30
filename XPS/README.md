@@ -11,6 +11,12 @@
 > [!WARNING]
 > 这是针对特定组合的实验。Chromium 159 网页区域曾在静止按住约 0.18 秒后失去输入响应。请避开支付、删除等敏感控件，发生异常时不要连续补点。详见[已知问题](#chromium-窗口失去输入响应)。
 
+## 2026 年 12 月 31 日启动修复
+
+部分机器上，WindowServer 已经确认绑定，回查最近 15 秒的日志却找不到对应记录。旧版会报 `No verified XPS attachment` 并停止转发。
+
+新版在创建虚拟 USB 设备前订阅本次绑定事件。看到 `BackBoard confirmed (live)` 表示实时记录通过校验，`BackBoard confirmed (history)` 表示通过历史记录确认。两种方式都要求设备编号和目标屏幕匹配。无法确认时，程序仍会阻止输入。这个修复只处理启动校验，Chromium 的按压问题仍需单独注意。
+
 ## 不依赖 ms 的独立使用方式
 
 ### 先核对环境
@@ -127,9 +133,9 @@ cp -n profile.example.json "$HOME/.config/xps-touch/profile.json"
 - 最终版 90 秒真机测试中，Linux 记录 32 次按下。macOS 记录 32 次进入、32 次按下、32 次抬起、32 次离开。988 份 USB 输入报告全部完成。使用者确认触摸有效且鼠标正常。这轮实际同时最多一指。双指缩放通过受控的 AppKit 测试，十指通过软件回放。
 - 之前的测试版保留了悬停状态。用户在 ChatGPT 中遇到触摸和鼠标同时失效，断开设备时系统取消了 29 条路径。新版删除辅助触点，抬指时同时清掉 Tip Switch 与 In Range。复测没有残留取消，尚不能证明此前问题只有一个原因。
 - 雷电 SSH 回显的 100 次采样中位数为 0.829 毫秒，95 分位为 1.042 毫秒。这个值不包含屏幕采样、应用处理和视频回传。
-- 68 项自动测试覆盖报告格式、坐标、两万次连续点按、异常断流、焦点变化、控制命令与安装回滚。安装后已实际用 `ms touch on` 和 `ms touch status` 确认接入。为保持当前串流，未主动执行真实的整套关屏再开屏操作。
+- 12 月 31 日的[全部 79 项测试](Evidence/tests-2026-12-31.txt)通过，其中新增 11 项绑定验证测试。初版的 68 项自动测试覆盖报告格式、坐标、两万次连续点按、异常断流、焦点变化、控制命令与安装回滚。安装后已实际用 `ms touch on` 和 `ms touch status` 确认接入。为保持当前串流，未主动执行真实的整套关屏再开屏操作。
 
-原始计数摘要见 [results.json](Evidence/results.json)，测试窗口记录见 [appkit.txt](Evidence/appkit.txt)，自动测试清单见 [tests.txt](Evidence/tests.txt)。
+原始计数摘要见 [results.json](Evidence/results.json)，测试窗口记录见 [appkit.txt](Evidence/appkit.txt)，初版测试清单见 [tests.txt](Evidence/tests.txt)。
 
 ## 延迟和坐标
 
@@ -203,7 +209,7 @@ ms touch off
 
 ## 参考
 
-- [glasses666/macos27-external-touch](https://github.com/glasses666/macos27-external-touch) 记录了外接触摸屏的显示器绑定问题。这份公开分支以其 `c3189b8` 为起点。
+- [glasses666/macos27-external-touch](https://github.com/glasses666/macos27-external-touch) 记录了外接触摸屏的显示器绑定问题。原始研究与文档 © 2026 Draco Glasser，采用 [MIT 许可证](../LICENSE)。本独立仓库延续了[早期 XPS 分支](https://github.com/j297ddr4fv-rgb/macos27-external-touch/tree/304865b104434457f4fe0db8aec20791828801c6)，保留原始提交和[上游说明](../UPSTREAM.md)。
 - [karstx/usbip-macos](https://github.com/karstx/usbip-macos) 提供了研究用户态 USB 主控制器的线索。这里用本地固定触摸设备实现，未安装 USB/IP 客户端。
 - [CakeAL/touch-mac](https://github.com/CakeAL/touch-mac) 与 [housi-native-touch](https://github.com/chenye168/housi-native-touch) 记录了 USB 设备枚举时的显示属性处理。
 - [Apple 的 NSTouch 说明](https://developer.apple.com/documentation/appkit/nstouch/touchtype/direct) 和 [手势识别器说明](https://developer.apple.com/documentation/appkit/nsgesturerecognizer/allowedtouchtypes) 提供了验证直接触摸的依据。

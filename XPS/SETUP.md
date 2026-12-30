@@ -107,6 +107,12 @@ Run one step at a time on the Mac. Stop if any check fails. Do not run a second 
 
 A successful attachment prints `BackBoard confirmed`. The helper matches the HID service to the intended display before forwarding contacts. The USB controller exists for the lifetime of the helper.
 
+### Checking the display binding
+
+An older build could report `No verified XPS attachment` when the live WindowServer record was missing from recent log history. The current bridge opens a short, filtered log subscription before USB enumeration and closes it before forwarding touches. It checks recent history if the live record is unavailable.
+
+Look for `BackBoard confirmed (live)` or `BackBoard confirmed (history)` in the foreground output or the local `run/last.log` for a managed session. Both paths require a matching USB sender, display UUID and HID service. If both fail, check the screen mode, access to WindowServer logs and any other attached digitizer. Keep the checks enabled. Omit device IDs and raw logs from public issue reports.
+
 ## 6. Run and stop independently of the video stream
 
 For ongoing use, the background worker must have noninteractive access to the helper. A terminal-only sudo timestamp may be unavailable to a detached session. For a temporary foreground trial, use the bounded command above instead.

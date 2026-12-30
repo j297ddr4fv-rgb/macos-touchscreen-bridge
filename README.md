@@ -1,4 +1,4 @@
-# A touchscreen laptop as a second display for macOS 27
+# macOS Touchscreen Bridge
 
 [中文实践与安装](XPS/README.md) · [Setup](XPS/SETUP.md) · [Porting guide](XPS/PORTING.md) · [Measurements](XPS/Evidence/) · [Original research](UPSTREAM.md)
 
@@ -24,9 +24,13 @@ flowchart TB
     Panel -->|"evdev snapshots over SSH"| HID
 ```
 
+## Startup fix · 31 December 2026
+
+A correctly attached screen could fail to start when macOS omitted the attachment from recent log history. The bridge now subscribes to the matching WindowServer event before creating the USB device. It still verifies the sender and display before forwarding a single touch. [How to check the result](XPS/SETUP.md#checking-the-display-binding) · [Regression tests](XPS/Tests/test_attachment.py)
+
 ## What other projects can reuse
 
-[Draco Glasser's investigation](https://github.com/glasses666/macos27-external-touch) identified the missing `displayUUID` association on a physical USB digitizer. This fork tests a different device path. It leaves the physical hardware with Linux and creates a dedicated virtual USB device on the Mac.
+[Draco Glasser's investigation](https://github.com/glasses666/macos27-external-touch) identified the missing `displayUUID` association on a physical USB digitizer. This standalone project keeps the physical hardware on Linux and creates a dedicated virtual USB device on the Mac. It continues the [original XPS implementation](https://github.com/j297ddr4fv-rgb/macos27-external-touch/tree/304865b104434457f4fe0db8aec20791828801c6) with its full Git history.
 
 | Question | Implementation |
 | --- | --- |
@@ -45,7 +49,7 @@ The reference setup used macOS 27.0 (26A425) on Apple silicon, Ubuntu 24.04.4 wi
 | [AppKit gesture test](XPS/Evidence/appkit.txt) | Direct touch, tap, pan and pinch | Controlled contacts in a dedicated window |
 | [Timing](XPS/Evidence/timing.json) | First contact 2.42 ms median, 3.01 ms p95 | Synthetic Linux processing to Mac receipt. Excludes scanning, rendering and video |
 | [Coordinate grid](XPS/Evidence/grid.csv) | 100 of 100 target positions matched | Two builds, 50 synthetic points per build |
-| [Public source checks](XPS/Evidence/public-build.md) | 68 Mac tests passed, GNOME service tested on a private bus, 10-contact SSH replay | No live input during packaging |
+| [Public source checks](XPS/Evidence/public-build.md) | 79 Mac tests passed on 31 December. Earlier checks covered the GNOME service on a private bus and a 10-contact SSH replay. | No live input during packaging |
 
 > [!WARNING]
 > **Experimental, with a known stuck-input case.** On this macOS build, a stationary press around 180 ms left Chromium 159 web content waiting for a mouse-up. Further clicks may fail, and a delayed click can occur on blur. Avoid sensitive controls. [Paired Chromium 162 tests](XPS/Evidence/chromium-touch.json) completed 11 of 11 touch sequences with native touch enabled. This does not establish a fix in older desktop apps.
@@ -55,7 +59,8 @@ The reference setup used macOS 27.0 (26A425) on Apple silicon, Ubuntu 24.04.4 wi
 From the repository root on an Apple silicon Mac with the macOS 27 SDK, run the following. These commands build locally and run isolated tests. They leave the desktop, network, live touch device and any installed launcher alone.
 
 ```sh
-cd XPS
+git clone https://github.com/j297ddr4fv-rgb/macos-touchscreen-bridge.git
+cd macos-touchscreen-bridge/XPS
 ./Mac/build.sh
 ./Mac/pad.sh
 /usr/bin/python3 -B -m unittest discover -v -s Tests

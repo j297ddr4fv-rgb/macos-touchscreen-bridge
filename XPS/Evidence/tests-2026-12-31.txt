@@ -1,0 +1,86 @@
+test_additional_service (test_attachment.AttachmentTests) ... ok
+test_detached (test_attachment.AttachmentTests) ... ok
+test_history_fallback_after_eof (test_attachment.AttachmentTests) ... ok
+test_history_when_stream_cannot_start (test_attachment.AttachmentTests) ... ok
+test_live_record_without_history (test_attachment.AttachmentTests) ... ok
+test_missing_record (test_attachment.AttachmentTests) ... ok
+test_record_split_across_reads (test_attachment.AttachmentTests) ... ok
+test_truncated_record (test_attachment.AttachmentTests) ... ok
+test_unmatched_status (test_attachment.AttachmentTests) ... ok
+test_wrong_display (test_attachment.AttachmentTests) ... ok
+test_wrong_sender (test_attachment.AttachmentTests) ... ok
+test_all_positions (test_calibration.Calibration) ... ok
+test_hardware_packer (test_calibration.Calibration) ... ok
+test_margins (test_calibration.Calibration) ... ok
+test_closed_pipe_before_heartbeat (test_guard.Frames) ... ok
+test_pauses_cannot_mask_stream_errors (test_guard.Frames) ... active: frame=0 contacts=0 peak=0 total_down=0
+ok
+test_split_frame (test_guard.Frames) ... ok
+test_stale_guard (test_guard.Frames) ... ok
+test_truncated (test_guard.Frames) ... ok
+test_wrong_order (test_guard.Frames) ... ok
+test_zero_frame_transient_pauses (test_guard.Frames) ... ok
+test_both_replies_mandatory (test_guard.GNOME) ... ok
+test_lock_or_bad_reply (test_guard.GNOME) ... ok
+test_different_client_never_grabbed (test_guard.Guard) ... ok
+test_eof (test_guard.Guard) ... ok
+test_finger_down_before_grab (test_guard.Guard) ... ok
+test_finger_down_during_grab (test_guard.Guard) ... ok
+test_focus_lost (test_guard.Guard) ... ok
+test_focus_lost_during_setup (test_guard.Guard) ... ok
+test_inactive_window (test_guard.Guard) ... ok
+test_no_forward_after_focus_loss_on_contact (test_guard.Guard) ... ok
+test_wait_for_stable_foreground (test_guard.Guard) ... ok
+test_watchdog (test_guard.Guard) ... ok
+test_during_gesture_sends_no_extra_frame (test_input_guard.Guard) ... active: frame=0 contacts=1 peak=1 total_down=1
+ok
+test_filter_classification (test_input_guard.Guard) ... ok
+test_helper_only (test_input_guard.Guard) ... ok
+test_metadata_layout (test_input_guard.Guard) ... ok
+test_new_down_guarded_before_forwarding (test_input_guard.Guard) ... ok
+test_quiet_time_and_error (test_input_guard.Guard) ... ok
+test_existing_directory (test_install.Restore) ... ok
+test_roundtrip (test_install.Restore) ... ok
+test_sdk_while_active (test_install.Restore) ... ok
+test_user_edits (test_install.Restore) ... ok
+test_automation_active_at_start_and_manual_stop (test_integration.Integration) ... ok
+test_automation_pauses_and_recovers (test_integration.Integration) ... ok
+test_emergency (test_integration.Integration) ... ok
+test_fail_soft (test_integration.Integration) ... ok
+test_focus (test_integration.Integration) ... ok
+test_manual_stop_during_rebind (test_integration.Integration) ... ok
+test_no_display (test_integration.Integration) ... ok
+test_start_and_release (test_integration.Integration) ... ok
+test_startup_pauses_reconnect (test_integration.Integration) ... ok
+test_status_does_not_start (test_integration.Integration) ... ok
+test_bad_frame (test_pipeline.Pipeline) ... ok
+test_contact_churn (test_pipeline.Pipeline) ... ok
+test_decode (test_pipeline.Pipeline) ... ok
+test_descriptor (test_pipeline.Pipeline) ... ok
+test_disconnect (test_pipeline.Pipeline) ... ok
+test_match (test_pipeline.Pipeline) ... ok
+test_motion (test_pipeline.Pipeline) ... ok
+test_no_hover_path (test_pipeline.Pipeline) ... ok
+test_scale (test_pipeline.Pipeline) ... ok
+test_ten_slot_replacement (test_pipeline.Pipeline) ... ok
+test_exact_process (test_profile.Foreground) ... ok
+test_fullscreen_and_window_identity_required (test_profile.Foreground) ... ok
+test_other_binary_owner_or_stream (test_profile.Foreground) ... ok
+test_exact_interface (test_profile.Profile) ... ok
+test_invalid_profile (test_profile.Profile) ... ok
+test_no_default_contact (test_profile.Profile) ... ok
+test_no_root_alias (test_profile.Profile) ... ok
+test_payload_is_data_and_preserves_first_heartbeat (test_profile.Profile) ... ok
+test_ssh_limits (test_profile.Profile) ... ok
+test_truncated_bootstrap (test_profile.Profile) ... ok
+test_another_focus_change_while_rechecking (test_recovery.Resume) ... ok
+test_long_held_finger_during_resume (test_recovery.Resume) ... ok
+test_replacement_process_stops_old_session (test_recovery.Resume) ... ok
+test_timeout_retained_before_any_client (test_recovery.Resume) ... ok
+test_mapping (test_sdk.SDK) ... ok
+test_sdk (test_sdk.SDK) ... ok
+
+----------------------------------------------------------------------
+Ran 79 tests in 34.631s
+
+OK

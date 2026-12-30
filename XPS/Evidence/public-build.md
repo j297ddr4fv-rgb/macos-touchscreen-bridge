@@ -1,6 +1,14 @@
 # Reproduction notes
 
-20 December 2026 · Apple silicon · macOS 27.0 (26A425) · Xcode 27.2 · Ubuntu 24.04.4 · GNOME Shell 46
+## 31 December 2026 · Display binding
+
+Both Mac targets built from this standalone tree and the [offline suite](tests-2026-12-31.txt) passed 79 tests. The [11 new tests](../Tests/test_attachment.py) use simulated records and pipes to cover live verification, partial reads, missing history, fallback and rejection of ambiguous or mismatched devices.
+
+On the reference machine, the same attachment logic confirmed seven successive USB attachments using live records. The installed bridge then received physical input with up to two simultaneous contacts. The public version uses a configurable profile and omits device identifiers from its confirmation line. We kept the installed session running during the public build and did not repeat the physical trial with a fresh public installation.
+
+## 20 December 2026 · Initial validation
+
+Apple silicon · macOS 27.0 (26A425) · Xcode 27.2 · Ubuntu 24.04.4 · GNOME Shell 46
 
 ## What ran against the public source
 

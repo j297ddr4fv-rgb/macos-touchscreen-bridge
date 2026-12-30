@@ -19,7 +19,7 @@ The reusable idea is to separate the machine that owns the physical sensor from 
 4. **End contacts explicitly.** Handle slot reuse as an end followed by a begin. Verify tip, in-range state and any remaining active paths, including after a link loss. A count of equal downs and ups can hide hover paths.
 5. **Separate system acceptance from application delivery.** Match the new USB sender to the intended screen, observe direct gestures in a disposable window, then verify the target application. A browser can still translate touches into mouse events.
 
-## Wire format used in this fork
+## Touch snapshot format
 
 Every SSH snapshot is 128 bytes, little-endian. It starts with four ASCII bytes `XT01` and a 32-bit sequence number starting at zero. Ten 12-byte slots follow. Each contains a signed 32-bit tracking ID (`-1` means up) and four unsigned 16-bit values for X, Y, width and height. Values must be within 0–32767. The Mac validates and converts this snapshot to the separate [102-byte USB report](SDK/mapping.json).
 
