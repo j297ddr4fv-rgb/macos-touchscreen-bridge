@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 j297ddr4fv-rgb
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 """Read only the Dell's internal ELAN touchscreen. Uses the desktop’s existing PyGObject for two read-only GNOME queries."""
 
 import array

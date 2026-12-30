@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 j297ddr4fv-rgb
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 """Synthetic protocol latency. No real input device access. Four timestamps separate the remote work."""
 
 import contextlib

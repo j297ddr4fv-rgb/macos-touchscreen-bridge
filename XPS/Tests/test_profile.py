@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 j297ddr4fv-rgb
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 """Offline coverage of the public profile, SSH framing and foreground identity."""
 import json
 import os

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 j297ddr4fv-rgb
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 """XPS -> macOS native touch. Explicit modes, no network listeners or background install."""
 
 import argparse

@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 j297ddr4fv-rgb
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 // Fixed-format, touch-only HID reports. The remote has no control over HID descriptors.
 #pragma once
 #include <algorithm>

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 j297ddr4fv-rgb
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 """Opt-in native touch latency and grid test. Never run alongside the normal touch bridge."""
 
 import argparse

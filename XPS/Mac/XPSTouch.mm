@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 j297ddr4fv-rgb
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 // Local pipe -> one dedicated XPS digitizer. No listener, process launching,
 // code loading from user-provided paths, or mouse/keyboard report support.
 #import <AppKit/AppKit.h>

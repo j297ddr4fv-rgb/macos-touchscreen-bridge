@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: 2026 j297ddr4fv-rgb
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 set -eu
 cd "$(dirname "$0")"
 export SDKROOT="$(env -u SDKROOT xcrun --sdk macosx --show-sdk-path)"

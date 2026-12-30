@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 j297ddr4fv-rgb
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 """Metadata and stream tests without a real event tap, USB device or remote computer."""
 import ctypes as ct
 import io

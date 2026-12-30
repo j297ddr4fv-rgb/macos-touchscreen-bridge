@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 j297ddr4fv-rgb
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 """A session already associated with a streaming process must survive refocus."""
 import sys
 import unittest

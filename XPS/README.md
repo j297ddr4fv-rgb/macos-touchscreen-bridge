@@ -1,5 +1,7 @@
 # 把 Linux 触屏笔电用作 Mac 的触摸副屏
 
+[![Bridge license MITNC-1.0](https://img.shields.io/badge/Bridge-MITNC--1.0-b42318.svg)](../LICENSES/LicenseRef-MITNC-1.0.txt) [![Upstream license MIT](https://img.shields.io/badge/Upstream-MIT-2463a6.svg)](../LICENSES/MIT.txt)
+
 [项目首页](../README.md) · [English setup](SETUP.md) · [测试数据](Evidence/public-build.md)
 
 我们手上已经有一台 Dell XPS 13 触屏笔电。第一步是让它全屏显示 Mac 的扩展桌面，第二步才是让手指点到的地方收到触摸。Linux 继续管理内置的 ELAN 触摸屏，Mac 通过雷电网络传送画面，同时接收触点。
@@ -207,9 +209,15 @@ ms touch off
 - `python3 -B Tests/test_calibration.py --metrics` 计算两轴全范围映射误差。
 - `python3 -B Tests/grid.py --cover-xps --save grid.json` 需要单独占用副屏和键盘焦点，先关闭实际触摸。使用合成触点检查 25 个网格位置。结束后可用 `ms touch on` 恢复真机触摸。
 
+## 许可与署名
+
+本项目在 `XPS/` 目录和仓库首页中的自有内容采用 [MIT + NO CLAUDE 1.0](../LICENSES/LicenseRef-MITNC-1.0.txt)。第 2 条排除 Anthropic 及条款指定的关联方。独立用户为自身目的选择工具时适用第 2(c) 条。再分发时请保留相应声明和限制。
+
+Draco Glasser 的原始研究继续采用 [MIT 许可证](../LICENSES/MIT.txt)。[此前版本](https://github.com/j297ddr4fv-rgb/macos-touchscreen-bridge/tree/052a7ddb557d397bea5296ccddab500b5de459ad)已授予的 MIT 权利保持有效。各文件的许可范围见[仓库说明](../LICENSE)。
+
 ## 参考
 
-- [glasses666/macos27-external-touch](https://github.com/glasses666/macos27-external-touch) 记录了外接触摸屏的显示器绑定问题。原始研究与文档 © 2026 Draco Glasser，采用 [MIT 许可证](../LICENSE)。本独立仓库延续了[早期 XPS 分支](https://github.com/j297ddr4fv-rgb/macos27-external-touch/tree/304865b104434457f4fe0db8aec20791828801c6)，保留原始提交和[上游说明](../UPSTREAM.md)。
+- [glasses666/macos27-external-touch](https://github.com/glasses666/macos27-external-touch) 记录了外接触摸屏的显示器绑定问题。原始研究与文档 © 2026 Draco Glasser。本独立仓库延续了[早期 XPS 分支](https://github.com/j297ddr4fv-rgb/macos27-external-touch/tree/304865b104434457f4fe0db8aec20791828801c6)，保留原始提交和[上游说明](../UPSTREAM.md)。
 - [karstx/usbip-macos](https://github.com/karstx/usbip-macos) 提供了研究用户态 USB 主控制器的线索。这里用本地固定触摸设备实现，未安装 USB/IP 客户端。
 - [CakeAL/touch-mac](https://github.com/CakeAL/touch-mac) 与 [housi-native-touch](https://github.com/chenye168/housi-native-touch) 记录了 USB 设备枚举时的显示属性处理。
 - [Apple 的 NSTouch 说明](https://developer.apple.com/documentation/appkit/nstouch/touchtype/direct) 和 [手势识别器说明](https://developer.apple.com/documentation/appkit/nsgesturerecognizer/allowedtouchtypes) 提供了验证直接触摸的依据。

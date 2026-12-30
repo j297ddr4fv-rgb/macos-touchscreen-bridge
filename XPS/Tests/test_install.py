@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 j297ddr4fv-rgb
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 """Use an isolated HOME. Never start, stop or modify an actual display."""
 
 import json

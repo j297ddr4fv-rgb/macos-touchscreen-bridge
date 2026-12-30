@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 j297ddr4fv-rgb
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 // Only run under dbus-run-session. No GNOME Shell instance or real windows.
 import Gio from 'gi://Gio';
 import {FocusService, path, iface} from '../Linux/gnome/focus.js';

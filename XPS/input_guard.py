@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 j297ddr4fv-rgb
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 """Detect Computer Use filters via Quartz metadata. Does not install an event tap."""
 import ctypes as ct
 import time

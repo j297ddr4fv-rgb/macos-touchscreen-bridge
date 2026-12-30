@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 j297ddr4fv-rgb
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 """Wall-clock pipeline soak. Uses only local pipes and the HID packer, never a live device."""
 
 import argparse

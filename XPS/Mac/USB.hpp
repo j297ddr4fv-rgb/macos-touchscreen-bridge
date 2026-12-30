@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 j297ddr4fv-rgb
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 // One local high-speed USB touch panel implemented with Apple's user-mode
 // controller interface. No USB passthrough, remote control transfers or sockets.
 #pragma once

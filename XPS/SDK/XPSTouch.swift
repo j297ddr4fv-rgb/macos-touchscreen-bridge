@@ -1,4 +1,5 @@
-// SPDX-License-Identifier: MIT
+// SPDX-FileCopyrightText: 2026 j297ddr4fv-rgb
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0
 // XPSTouch raw USB report 1 -> AppKit points. Add this file to an app target.
 // Do NOT use this conversion on NSTouch.location(in:) or on mouse events.
 import AppKit

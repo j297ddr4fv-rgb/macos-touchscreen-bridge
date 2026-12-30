@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 j297ddr4fv-rgb
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 """Short, opt-in, full-screen test on the XPS. It never captures the Linux input device."""
 
 import argparse

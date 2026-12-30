@@ -1,5 +1,7 @@
 # macOS Touchscreen Bridge
 
+[![Bridge license MITNC-1.0](https://img.shields.io/badge/Bridge-MITNC--1.0-b42318.svg)](LICENSES/LicenseRef-MITNC-1.0.txt) [![Upstream license MIT](https://img.shields.io/badge/Upstream-MIT-2463a6.svg)](LICENSES/MIT.txt)
+
 [中文实践与安装](XPS/README.md) · [Setup](XPS/SETUP.md) · [Porting guide](XPS/PORTING.md) · [Measurements](XPS/Evidence/) · [Original research](UPSTREAM.md)
 
 **我们手里已有一台带触摸屏的 Linux 笔电。** 先把 Mac 的扩展桌面串流到笔电，再把手指在这块内置屏上的动作传回 Mac。Mac 上的 AppKit 测试窗口实际收到了直接触摸，可以轻点、拖动和双指缩放。这个方案需要笔电继续运行 Linux，实测范围限于下方的硬件和显示模式。
@@ -72,6 +74,12 @@ The live helper needs administrative privileges and relies on system behavior th
 
 ## Credits and license
 
+[License by file](LICENSE) · [MITNC-1.0 terms](LICENSES/LicenseRef-MITNC-1.0.txt) · [Original MIT notice](LICENSES/MIT.txt)
+
+The bridge and this README are distributed under **MIT + NO CLAUDE 1.0** for the project author's contributions. Section 2 excludes Anthropic and specified related parties. Independent users may choose their own tools for their own purposes under Section 2(c). Redistributors must carry the applicable notices and restrictions forward.
+
+Draco Glasser’s research remains under **MIT**. The change preserves earlier MIT grants, including the [previous snapshot](https://github.com/j297ddr4fv-rgb/macos-touchscreen-bridge/tree/052a7ddb557d397bea5296ccddab500b5de459ad).
+
 - Original investigation and MIT license © 2026 Draco Glasser. The [original README](UPSTREAM.md), [evidence](EVIDENCE.md) and [outreach notes](OUTREACH.md) are preserved here.
 - XPS touch bridge, tests and documentation developed with **[GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/)** through Codex. The project owner supplied the hardware, tested the touchscreen and reported the application failures.
-- [Related projects and technical references](XPS/README.md#参考) · [MIT license](LICENSE)
+- [Related projects and technical references](XPS/README.md#参考)

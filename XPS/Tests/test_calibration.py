@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 j297ddr4fv-rgb
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 """Exhaust all raw positions and all integer logical targets, with no contact sent to macOS."""
 
 import json
