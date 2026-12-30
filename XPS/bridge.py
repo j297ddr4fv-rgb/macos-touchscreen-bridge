@@ -254,6 +254,57 @@ def echo(n):
 
 
 @contextmanager
+def attachment_stream():
+    # Some WindowServer records are visible live but absent even from log show --last 15s.
+    pred = ('process == "WindowServer" AND subsystem == "com.apple.BackBoard" '
+            'AND category == "TouchEvents" AND eventMessage CONTAINS "digitizer attached" '
+            'AND eventMessage CONTAINS "XPS Direct Touch"')
+    try:
+        watcher = sp.Popen(
+            ["/usr/bin/log", "stream", "--timeout", "10s", "--style", "compact",
+             "--predicate", pred], stdin=sp.DEVNULL, stdout=sp.PIPE, bufsize=0,
+        )
+    except OSError:
+        yield None
+        return
+    try:
+        # Give logd time to subscribe before the USB service is created.
+        select.select([watcher.stdout], [], [], 0.4)
+        time.sleep(0.15)
+        yield watcher.stdout
+    finally:
+        if watcher.poll() is None:
+            watcher.terminate()
+        clean(watcher)
+
+
+def verify_attachment(app, before, sid, stream):
+    data = bytearray()
+    deadline = clock() + 1.5
+    while stream is not None and clock() < deadline and len(data) < 65536:
+        if not select.select([stream], [], [], max(0, deadline - clock()))[0]:
+            break
+        chunk = os.read(stream.fileno(), 8192)
+        if not chunk:
+            break
+        data.extend(chunk)
+        lines = data.rpartition(b"\n")[0].decode("utf-8", errors="replace")
+        if f"SENDERID: 0X{sid:X};" not in lines.upper():
+            continue
+        for _ in range(3):
+            if safe_match(before, status(app), sid, lines):
+                return "live"
+            time.sleep(0.1)
+    # Preserve the original history check when the subscription is unavailable.
+    for _ in range(3):
+        records = binding_log()
+        if safe_match(before, status(app), sid, records):
+            return "history"
+        time.sleep(0.1)
+    raise RuntimeError("无法从实时或历史日志确认 XPS 触摸屏绑定，已阻止输入。")
+
+
+@contextmanager
 def device(app, live):
     # The USB host is local. Remote data cannot select a target or device type.
     lock = open(BASE / "build/session.lock", "a")
@@ -263,26 +314,25 @@ def device(app, live):
     if s["services"] or old["caps"]:
         raise RuntimeError("Touch service already present")
     cmd = ["/usr/bin/sudo", "-n", executable(app), "--serve" if live else "--attach"]
-    p = sp.Popen(cmd, stdin=sp.PIPE, stdout=sp.PIPE, bufsize=0)
+    p = None
     try:
-        ready = read_line(p)
-        if not ready.get("ready") or ready["target"]["uuid"] != old["uuid"]:
-            raise RuntimeError(f"binding rejected {ready}")
-        sid = ready["registry"]
-        for i in range(3):
-            after = status(app)
-            if safe_match(s, after, sid, binding_log()) and p.poll() is None:
-                break
-            time.sleep(0.1)
-        else:
-            raise RuntimeError("No verified XPS attachment. Refusing to send input.")
+        with attachment_stream() as events:
+            p = sp.Popen(cmd, stdin=sp.PIPE, stdout=sp.PIPE, bufsize=0)
+            ready = read_line(p)
+            if not ready.get("ready") or ready["target"]["uuid"] != old["uuid"]:
+                raise RuntimeError(f"binding rejected {ready}")
+            sid = ready["registry"]
+            source = verify_attachment(app, s, sid, events)
+        if p.poll() is not None:
+            raise RuntimeError("USB helper exited before input could start")
         print(
-            f"BackBoard confirmed: {PANEL}, HID 13/4",
+            f"BackBoard confirmed ({source}): {PANEL}, HID 13/4",
             flush=True,
         )
         yield p
     finally:
-        clean(p)
+        if p is not None:
+            clean(p)
         lock.close()
         for _ in range(6):
             time.sleep(0.15)
